@@ -55,6 +55,15 @@ type cachedFrame struct {
 	load   func() ([]byte, error)
 }
 
+// Open returns the decompressed file of data, which must not change.
+func Open(data []byte) (*io.SectionReader, error) {
+	reader, err := NewReader(data)
+	if err != nil {
+		return nil, err
+	}
+	return io.NewSectionReader(reader, 0, reader.Size()), nil
+}
+
 // NewReader returns a Reader of data, which must not change.
 func NewReader(data []byte) (*Reader, error) {
 	if len(data) < headerSize+footerSize ||
