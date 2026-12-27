@@ -5,13 +5,19 @@ import (
 	"io"
 	"testing"
 
-	winebundle "github.com/goccy/go-wine-bundle"
+	"github.com/goccy/go-wine-bundle/amd64"
+	"github.com/goccy/go-wine-bundle/arm64"
 )
 
-// TestOpenReadsTheFileSystem reads all of the embedded image. Each frame of it
-// has a checksum, which is verified when the frame is decompressed.
+// TestOpenReadsTheFileSystem reads all of each embedded image. Each frame of
+// it has a checksum, which is verified when the frame is decompressed.
 func TestOpenReadsTheFileSystem(t *testing.T) {
-	image, err := winebundle.Open()
+	t.Run("arm64", func(t *testing.T) { testOpen(t, arm64.Open) })
+	t.Run("amd64", func(t *testing.T) { testOpen(t, amd64.Open) })
+}
+
+func testOpen(t *testing.T, open func() (*io.SectionReader, error)) {
+	image, err := open()
 	if err != nil {
 		t.Fatal(err)
 	}
