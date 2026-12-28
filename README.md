@@ -16,8 +16,8 @@ image, err := arm64.Open()
 `image` is an EROFS file system, as an `*io.SectionReader`: for a machine that
 runs Linux, it is the content of a disk. The architecture is the image's, not
 that of the program that embeds it. How programs in it are run (the entrypoint,
-its environment and its directory) and what it can and cannot do is in the
-README of wine-image.
+its environment, its user and its directory) and what it can and cannot do is in
+the README of wine-image.
 
 A program has only the images whose packages it imports. Nothing is unpacked:
 what is read is decompressed in memory when it is read, and no file is written.

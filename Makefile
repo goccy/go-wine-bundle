@@ -1,7 +1,7 @@
 # The embedded images are files of a release of wine-image, as they are.
 
 WINE_IMAGE_REPO     := goccy/wine-image
-WINE_IMAGE_VERSION  := v0.2.0
+WINE_IMAGE_VERSION  := v0.3.0
 WINE_IMAGE_WORKFLOW := $(WINE_IMAGE_REPO)/.github/workflows/release.yml
 
 ARCHS := arm64 amd64
